@@ -4,3 +4,4 @@ ios/
 dist/
 .DS_Store
 *.xcuserstate
+artifacts/
