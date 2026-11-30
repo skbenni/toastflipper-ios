@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <title>Toast Flipper</title>
+    <link rel="icon" type="image/png" href="assets/toastflippericon.png" />
+    <link rel="apple-touch-icon" href="assets/toastflippericon.png" />
+    <link rel="preload" href="assets/lonoslogo.png" as="image" type="image/png" />
+    <link rel="preload" href="assets/ui/menu/menumain.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask1.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask2.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask3.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask4.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask5.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/menu/menumask6.png" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/ui/toastbutton.png" as="image" type="image/png" fetchpriority="low" />
+    <link rel="preload" href="assets/ui/toastbuttonlock.png" as="image" type="image/png" fetchpriority="low" />
+    <link rel="preload" href="assets/ui/lonosfont-regular-2.ttf" as="font" type="font/ttf" crossorigin>
+    <script type="importmap">
+      {
+        "imports": {
+          "@supabase/supabase-js": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm"
+        }
+      }
+    </script>
+    <style>
+      @font-face {
+        font-family: 'Lonos';
+        src: url('assets/ui/lonosfont-regular-2.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      html, body, #game-container { width: 100%; height: 100%; margin: 0; padding: 0; background: #050505; overflow: hidden; }
+      #game-container:fullscreen { width: 100vw; height: 100vh; }
+      body { touch-action: none; font-family: 'Lonos', system-ui, sans-serif; }
+      canvas { display: block; image-rendering: auto; }
+      /* Use the Toast Flipper cursor throughout the game window, including UI overlays. */
+      /* Hotspot 4 4 = the middle of the spatula head's top-left edge (its tip);
+         keep in sync with placeLockCursor in game.js. */
+      #game-container, #game-container * {
+        cursor: url('assets/ui/cursorskin.png') 4 4, auto !important;
+      }
+      /* gamepad.js draws the cursor while a controller drives it. */
+      html.gamepad-cursor #game-container, html.gamepad-cursor #game-container * { cursor: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="game-container"></div>
+    <script type="module" src="main.js"></script>
+    <script src="toastmods.js"></script>
+  </body>
+</html>
+
+

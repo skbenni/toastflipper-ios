@@ -1,0 +1,9 @@
+{
+  "appId": "com.benni.toastflipper",
+  "appName": "Toast Flipper",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "mobile"
+  }
+}
