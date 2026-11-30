@@ -34,6 +34,18 @@ jobs:
       - name: Generate the iOS app and sync game assets
         run: npm run ios:prepare
 
+      - name: Lock iPhone and iPad orientation to landscape
+        shell: bash
+        run: |
+          PLIST="ios/App/App/Info.plist"
+          PLIST_BUDDY="/usr/libexec/PlistBuddy"
+          for KEY in ':UISupportedInterfaceOrientations' ':UISupportedInterfaceOrientations~ipad'; do
+            "$PLIST_BUDDY" -c "Delete $KEY" "$PLIST" >/dev/null 2>&1 || true
+            "$PLIST_BUDDY" -c "Add $KEY array" "$PLIST"
+            "$PLIST_BUDDY" -c "Add $KEY:0 string UIInterfaceOrientationLandscapeLeft" "$PLIST"
+            "$PLIST_BUDDY" -c "Add $KEY:1 string UIInterfaceOrientationLandscapeRight" "$PLIST"
+          done
+
       - name: Build unsigned iOS app
         run: >-
           xcodebuild
