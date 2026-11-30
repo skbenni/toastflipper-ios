@@ -1,6 +1,6 @@
 # Toast Flipper iOS build scaffold
 
-This project wraps the local game web app in Capacitor's iOS WKWebView. Touch input uses the game's Pointer Events and `touch-action` handling, with a mobile viewport and mobile WebView mode. Steam login and the Electron save bridge are absent on iOS; progress stays in WebView local storage. Capacitor 8 targets iOS 15+ and uses Xcode 26 in the workflow.
+This project wraps the local game web app in Capacitor's iOS WKWebView. Touch input uses the game's Pointer Events and `touch-action` handling, with a mobile viewport and mobile WebView mode. Steam login and the Electron save bridge are absent on iOS; progress stays in WebView local storage. The iOS build is locked to landscape on iPhone and iPad. Capacitor 8 targets iOS 15+ and uses Xcode 26 in the workflow.
 
 ## Build with GitHub Actions
 
@@ -13,4 +13,5 @@ The workflow creates an **unsigned** `.ipa` and needs no Apple signing secrets. 
 ## Updating the copied game files
 
 The `www` directory is a snapshot of the installed game's web source and assets. Re-copy it from `Toast Flipper/resources/app/src` when the game updates, then keep the iOS-only `dev-flags.js` and viewport changes described above.
+
 
