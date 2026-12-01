@@ -1,13 +1,16 @@
 {
-  "name": "toast-flipper-ios-port",
+  "name": "toast-flipper-mobile-port",
   "version": "1.0.0",
   "private": true,
-  "description": "Private iOS WebView port scaffold for the locally installed Toast Flipper build.",
+  "description": "Private iOS and Android WebView builds for the local Toast Flipper copy.",
   "scripts": {
     "ios:prepare": "cap add ios && cap sync ios",
-    "ios:sync": "cap sync ios"
+    "ios:sync": "cap sync ios",
+    "android:prepare": "cap add android && cap sync android",
+    "android:sync": "cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3",
     "@capacitor/ios": "8.6.3"
   },

@@ -94,6 +94,11 @@
     meter.style.visibility = open ? 'hidden' : 'visible';
   };
   let open = false;
+  window.addEventListener('toastmods:open', () => {
+    open = true;
+    toggle(true);
+    root.querySelector('#tm-close').focus();
+  });
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey && !event.altKey && !event.shiftKey && event.code === 'KeyM') {
       event.preventDefault(); event.stopImmediatePropagation(); open = !open; toggle(open);

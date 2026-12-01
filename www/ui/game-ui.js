@@ -115,6 +115,7 @@ export class GameUI {
     this._buildHud();
     this._buildMainMenu();
     this._buildSupporters();
+    this._buildToastModsButton();
     this._buildExitOverlay();
     this._buildDifficultyPicker();
     this._buildWinBanner();
@@ -331,6 +332,29 @@ export class GameUI {
     `;
     this.screenTransition.appendChild(this.screenTransitionToast);
     this.screenTransitionActive = false;
+  }
+
+  _buildToastModsButton() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'ToastMods';
+    button.setAttribute('aria-label', 'ToastMods mod menu öffnen');
+    button.style.cssText = `
+      position:absolute; top:max(14px, 2vh); left:max(14px, 2vw); z-index:6;
+      min-height:46px; padding:7px 16px; border:2px solid #ffcf7a; border-radius:12px;
+      color:#fff6e5; background:rgba(65,39,21,0.94);
+      font:700 clamp(13px, 1.6vw, 18px) 'Lonos',system-ui,sans-serif;
+      text-shadow:1px 1px 0 #000; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,0.38);
+      touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+    `;
+    button.addEventListener('pointerdown', (event) => event.stopPropagation());
+    button.addEventListener('pointerup', (event) => event.stopPropagation());
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      window.dispatchEvent(new Event('toastmods:open'));
+    });
+    this.mainMenuStage.appendChild(button);
+    this.toastModsButton = button;
   }
 
   _buildSupporters() {
